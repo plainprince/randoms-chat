@@ -1,0 +1,19 @@
+[package]
+name = "randoms-chat-challenge"
+version = "0.1.0"
+edition = "2024"
+default-run = "randoms-chat-challenge"
+
+[dependencies]
+
+# Speed and low memory use matter more than compile time for this server.
+[profile.release]
+opt-level = 3          # full speed optimization
+lto = "fat"            # cross-crate inlining; link step is slower
+codegen-units = 1      # one unit gives better optimization
+panic = "abort"        # no unwinding tables; catch_unwind is not available
+strip = true           # drop symbols from the binary
+debug = false
+incremental = false
+overflow-checks = false
+debug-assertions = false

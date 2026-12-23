@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Chat</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Random Chat</h1>
+    <label class="name-label" for="username">Name
+      <input id="username" type="text" maxlength="24" autocomplete="nickname" spellcheck="false" placeholder="Your name">
+    </label>
+    <nav>
+      <button id="tab-chat" class="tab active" type="button">Chat</button>
+      <button id="tab-global" class="tab" type="button">Global</button>
+    </nav>
+  </header>
+  <section id="panel-chat">
+    <p id="status" class="status" role="status">Not connected.</p>
+    <div id="messages" class="messages" aria-live="polite"></div>
+    <form id="send-form" hidden>
+      <input id="send-input" type="text" maxlength="160" autocomplete="off" placeholder="Type a message">
+      <button type="submit">Send</button>
+    </form>
+    <div class="actions">
+      <button id="find-btn" type="button">Find partner</button>
+      <button id="next-btn" type="button" hidden>Next</button>
+    </div>
+  </section>
+  <section id="panel-global" hidden>
+    <div id="global-messages" class="messages" aria-live="polite"></div>
+    <form id="global-form">
+      <input id="global-input" type="text" maxlength="256" autocomplete="off" placeholder="Say something to everyone">
+      <button type="submit">Send</button>
+    </form>
+  </section>
+</main>
+</body>
+</html>
