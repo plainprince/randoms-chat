@@ -2022,13 +2022,44 @@ impl Server {
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
-    let mut ip = [127u8, 0, 0, 1];
+    let mut ip = [0u8, 0, 0, 0];
     let mut port: u16 = 8090;
     let mut max_conns = MAX_CONNS_CAP;
     let mut no_rl = false;
     let mut i = 1;
     while i < args.len() {
         match args[i].as_str() {
+            "--help" | "-h" => {
+                println!("randoms-chat-challenge server");
+                println!();
+                println!("Usage: randoms-chat-challenge [OPTIONS]");
+                println!();
+                println!("Options:");
+                println!("  --host <IP>          Bind address (default: 0.0.0.0)");
+                println!("  --port <PORT>        Listen port (default: 8090)");
+                println!("  --bind <IP:PORT>     Bind address and port (legacy)");
+                println!("  --max-sockets <N>    Max held sockets (default: {})", MAX_CONNS_CAP);
+                println!("  --no-ratelimit       Disable rate limiting");
+                println!("  --help, -h           Show this help");
+                std::process::exit(0);
+            }
+            "--host" => {
+                if let Some(v) = args.get(i + 1) {
+                    let oct: Vec<u8> = v.split('.').filter_map(|x| x.parse().ok()).collect();
+                    if oct.len() == 4 {
+                        ip = [oct[0], oct[1], oct[2], oct[3]];
+                    }
+                    i += 1;
+                }
+            }
+            "--port" => {
+                if let Some(v) = args.get(i + 1) {
+                    if let Ok(pn) = v.parse() {
+                        port = pn;
+                    }
+                    i += 1;
+                }
+            }
             "--bind" => {
                 if let Some(v) = args.get(i + 1) {
                     if let Some((a, p)) = v.rsplit_once(':') {
